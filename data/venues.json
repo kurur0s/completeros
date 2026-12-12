@@ -134,5 +134,13 @@
     "date": "undefined",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
+  },
+{
+    "id": "v19",
+    "name": "Kleine Kneipe",
+    "address": "Manuel Montt 2780,Ñuñoa",
+    "date": "undefined",
+    "components": ["Pan", "Salchicha", "Mayonesa"],
+    "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   }
 ]
