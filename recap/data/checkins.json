@@ -1,0 +1,66 @@
+[
+{
+    "id":"a1",
+    "venueId":"v1",
+    "userName":"Josefina",
+    "reviewNote":"El pan estaba perfecto y la palta bien cremosa.",
+    "overallScore":4.5,
+    "timestamp":"2026-05-14T20:10:00.000Z"
+},
+{
+    "id":"a2",
+    "venueId":"v1",
+    "userName":"Lucas",
+    "reviewNote":"Muy buen completo, atención rápida.",
+    "overallScore":4.25,
+    "timestamp":"2026-05-14T20:15:00.000Z"
+},
+{
+    "id":"a3",
+    "venueId":"v1",
+    "userName":"Marcela",
+    "reviewNote":"",
+    "overallScore":4,
+    "timestamp":"2026-05-14T20:30:00.000Z"
+},
+{
+    "id":"b1",
+    "venueId":"v2",
+    "userName":"Josefina",
+    "reviewNote":"Clásico, nunca  falla.",
+    "overallScore":3.75,
+    "timestamp":"2026-06-22T19:00:00.000Z"
+},
+{
+    "id":"b2",
+    "venueId":"v2",
+    "userName":"Ximena",
+    "reviewNote":"La salchicha estaba muy sosa.",
+    "overallScore":2.5,
+    "timestamp":"2026-06-22T19:05:00.000Z"
+},
+{
+    "id":"c1",
+    "venueId":"v3",
+    "userName":"Lucas",
+    "reviewNote":"El pan llegó frío y se desarmó.",
+    "overallScore":1.75,
+    "timestamp":"2026-11-19T21:00:00.000Z"
+},
+{
+    "id":"c2",
+    "venueId":"v3",
+    "userName":"Josefina",
+    "reviewNote":"Mucha mayonesa, poco sabor.",
+    "overallScore":2,
+    "timestamp":"2026-11-19T21:10:00.000Z"
+},
+{
+    "id":"c3",
+    "venueId":"v3",
+    "userName":"Marcela",
+    "reviewNote":"Esperé demasiado por un completo regular.",
+    "overallScore":2.25,
+    "timestamp":"2026-11-19T21:20:00.000Z"
+}
+]
