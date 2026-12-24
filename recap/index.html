@@ -203,7 +203,7 @@
             slides.push({ theme: "intro", html: () => `
                 <div class="kicker">Completeros</div>
                 <div class="title">Sumario Completo 2026 ${esc(s.year)}</div>
-                <p class="text">Si todo tiene un Wrapped, por qué ustedes no?.</p>` });
+                <p class="text">Si todo tiene un Wrapped, por qué ustedes no?</p>` });
 
             slides.push({ theme: "count", html: () => `
                 <div class="kicker">Locales visitados</div>
@@ -239,9 +239,9 @@
             });
 
             slides.push({ theme: "top", html: () => `
-                <div class="kicker">${s.top.length > 1 ? "Realizaron mas registros" : "Realizaró mas registros"}</div>
+                <div class="kicker">${s.top.length > 1 ? "Completaron mas registros" : "Completó mas registros"}</div>
                 <div class="name">${esc(s.top.join(" y "))}</div>
-                <p class="text">${s.top.length > 1 ? "Hicieron" : "Hizo"} ${s.topCount} COMPLENOTAS${s.top.length > 1 ? " cada uno" : ""}.</p>` });
+                <p class="text">${s.top.length > 1 ? "Hicieron" : "Hizo"} ${s.topCount} registros{s.top.length > 1 ? " cada uno" : ""}.</p>` });
 
             slides.push({ theme: "end", html: () => `
                 <div class="title">¡Nos vemos el proximo año!</div>` });
