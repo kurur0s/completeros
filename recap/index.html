@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Resumen COMPLETO</title>
+    <title>Sumario Completo</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,12 +29,13 @@
             transition: background 0.4s;
         }
         /* Un color de fondo distinto por diapositiva */
-        #story[data-theme="intro"]  { background: linear-gradient(160deg, #F6376A, #5a0f26); }
-        #story[data-theme="count"]  { background: linear-gradient(160deg, #1e1e1e, #6b1f3a); }
-        #story[data-theme="best"]   { background: linear-gradient(160deg, #0f3d2e, #1fa66a); }
-        #story[data-theme="worst"]  { background: linear-gradient(160deg, #3a0d0d, #c8093c); }
-        #story[data-theme="top"]    { background: linear-gradient(160deg, #2b1055, #F6376A); }
-        #story[data-theme="end"]    { background: linear-gradient(160deg, #121212, #F6376A); }
+        #story[data-theme="intro"] { background: linear-gradient(160deg, #F6376A, #5a0f26); }
+        #story[data-theme="count"] { background: linear-gradient(160deg, #1e1e1e, #6b1f3a); }
+        #story[data-theme="best"] { background: linear-gradient(160deg, #0f3d2e, #1fa66a); }
+        #story[data-theme="worst"] { background: linear-gradient(160deg, #3a0d0d, #c8093c); }
+        #story[data-theme="comp"] { background: linear-gradient(160deg, #3b2400, #f59e0b); }
+        #story[data-theme="top"] { background: linear-gradient(160deg, #2b1055, #F6376A); }
+        #story[data-theme="end"] { background: linear-gradient(160deg, #121212, #F6376A); }
 
         #bars {
             position: absolute;
@@ -57,11 +58,13 @@
         @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 
         .kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
-        .title  { font-size: clamp(32px, 9vw, 44px); font-weight: 900; line-height: 1.05; }
-        .big    { font-size: clamp(88px, 28vw, 140px); font-weight: 900; line-height: 1; animation: pop 0.6s 0.2s ease both; }
-        .name   { font-size: clamp(30px, 9vw, 42px); font-weight: 900; line-height: 1.1; }
-        .score  { font-size: 22px; font-weight: 800; }
-        .text   { font-size: 18px; line-height: 1.4; opacity: 0.92; }
+        .title { font-size: clamp(32px, 9vw, 44px); font-weight: 900; line-height: 1.05; }
+        .big { font-size: clamp(88px, 28vw, 140px); font-weight: 900; line-height: 1; animation: pop 0.6s 0.2s ease both; }
+        .name { font-size: clamp(30px, 9vw, 42px); font-weight: 900; line-height: 1.1; }
+        .name.sm { font-size: clamp(24px, 7.5vw, 34px); }
+        .tag { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; margin-bottom: -10px; }
+        .score { font-size: 22px; font-weight: 800; }
+        .text { font-size: 18px; line-height: 1.4; opacity: 0.92; }
 
         blockquote {
             background: rgba(0,0,0,0.28);
@@ -76,6 +79,8 @@
         cite { display: block; margin-top: 6px; font-size: 12px; font-style: normal; font-weight: 700; opacity: 0.75; }
 
         #message {
+            white-space: pre-line;
+            word-break: break-word;
             position: absolute; inset: 0;
             display: flex; align-items: center; justify-content: center;
             text-align: center; padding: 32px; font-size: 16px; line-height: 1.5;
@@ -89,11 +94,17 @@
     </div>
 
     <script>
+        // Si entras a ".../recap" sin la barra final, los archivos se buscarían en la carpeta equivocada
+        if (!location.pathname.endsWith("/") && !/\.\w+$/.test(location.pathname)) {
+            location.replace(location.pathname + "/" + location.search + location.hash);
+        }
+
         // ---------- CONFIGURACIÓN ----------
         const VENUES_URL = "data/venues.json";
         const CHECKINS_URL = "data/checkins.json";
-        const SLIDE_SECONDS = 6;      // duración de cada diapositiva
-        const MAX_QUOTES = 3;         // cuántos comentarios mostrar por local
+        const SLIDE_SECONDS = 6; // duración de cada diapositiva
+        const MAX_QUOTES = 3; // cuántos comentarios mostrar por local
+        const COMPONENTS = ["pan", "salchicha", "mayonesa"]; // ingredientes a rankear (una diapositiva cada uno)
 
         // ---------- ESTADÍSTICAS ----------
         const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) =>
@@ -101,6 +112,34 @@
 
         const formatDate = (iso) =>
             new Date(iso + "T00:00:00").toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
+
+        // Nota de un ingrediente dentro de un registro.
+        // Acepta components: [{ name, score }] (formato de la app) o [{ name, value }], y también "Pan": 4.5
+        function componentScore(checkin, name) {
+            const wanted = name.toLowerCase();
+            const found = (checkin.components || []).find((c) => String(c.name).toLowerCase() === wanted);
+            if (found) {
+                const v = Number(found.score ?? found.value);
+                return Number.isNaN(v) ? null : v;
+            }
+            const key = Object.keys(checkin).find((k) => k.toLowerCase() === wanted);
+            if (key) {
+                const v = Number(checkin[key]);
+                return Number.isNaN(v) ? null : v;
+            }
+            return null;
+        }
+
+        // Mejor y peor local para un ingrediente (según el promedio de ese ingrediente)
+        function rankComponent(rows, name) {
+            const scored = rows.map((row) => {
+                const scores = row.items.map((c) => componentScore(c, name)).filter((v) => v !== null);
+                return { venue: row.venue, avg: scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null };
+            }).filter((r) => r.avg !== null)
+              .sort((a, b) => b.avg - a.avg);
+            if (scored.length === 0) return null;
+            return { best: scored[0], worst: scored.length > 1 ? scored[scored.length - 1] : null };
+        }
 
         function computeStats(checkins, venues) {
             // Agrupar notas por local y sacar el promedio
@@ -129,6 +168,7 @@
             const lastStamp = checkins.map((c) => c.timestamp || "").sort().pop();
 
             return {
+                rows,
                 venueCount: rows.length,
                 best: ranked[0],
                 worst: rows.length > 1 ? ranked[ranked.length - 1] : null,
@@ -150,7 +190,7 @@
         // ---------- DIAPOSITIVAS ----------
         function quotesHtml(row, dir) {
             const quotes = pickQuotes(row, dir);
-            if (quotes.length === 0) return `<p class="text">Nadie dejó comentarios aquí.</p>`;
+            if (quotes.length === 0) return `<p class="text">Nadie dejó comentarios aquí :(.</p>`;
             return quotes.map((c) => `
                 <blockquote>“${esc(c.reviewNote)}”
                     <cite>— ${esc(c.userName)} · ★ ${Number(c.overallScore).toFixed(2)}</cite>
@@ -162,13 +202,13 @@
 
             slides.push({ theme: "intro", html: () => `
                 <div class="kicker">Completeros</div>
-                <div class="title">Resumen COMPLETO ${esc(s.year)}</div>
-                <p class="text">Vamos a repasar cómo nos fue en la ruta del completo.</p>` });
+                <div class="title">Sumario Completo 2026 ${esc(s.year)}</div>
+                <p class="text">Si todo tiene un Wrapped, por qué ustedes no?.</p>` });
 
             slides.push({ theme: "count", html: () => `
                 <div class="kicker">Locales visitados</div>
                 <div class="big">${s.venueCount}</div>
-                ${s.first ? `<p class="text">Todo empezó en <b>${esc(s.first.venue.name)}</b>, el ${esc(formatDate(s.first.venue.date))}.</p>` : ""}` });
+                ${s.first ? `<p class="text">Todo comenzó en <b>${esc(s.first.venue.name)}</b>, el ${esc(formatDate(s.first.venue.date))}.</p>` : ""}` });
 
             slides.push({ theme: "best", html: () => `
                 <div class="kicker">El mejor local</div>
@@ -184,13 +224,27 @@
                     ${quotesHtml(s.worst, -1)}` });
             }
 
+            COMPONENTS.forEach((name) => {
+                const r = rankComponent(s.rows, name);
+                if (!r) return;
+                slides.push({ theme: "comp", html: () => `
+                    <div class="kicker">${esc(name)}</div>
+                    <div class="tag">El mejor</div>
+                    <div class="name sm">${esc(r.best.venue.name)}</div>
+                    <div class="score">★ ${r.best.avg.toFixed(2)}</div>
+                    ${r.worst ? `
+                    <div class="tag" style="margin-top:18px">El peor</div>
+                    <div class="name sm">${esc(r.worst.venue.name)}</div>
+                    <div class="score">★ ${r.worst.avg.toFixed(2)}</div>` : ""}` });
+            });
+
             slides.push({ theme: "top", html: () => `
-                <div class="kicker">${s.top.length > 1 ? "Los más completeros" : "El más completero"}</div>
+                <div class="kicker">${s.top.length > 1 ? "Realizaron mas registros" : "Realizaró mas registros"}</div>
                 <div class="name">${esc(s.top.join(" y "))}</div>
-                <p class="text">${s.top.length > 1 ? "Hicieron" : "Hizo"} ${s.topCount} registros${s.top.length > 1 ? " cada uno" : ""}.</p>` });
+                <p class="text">${s.top.length > 1 ? "Hicieron" : "Hizo"} ${s.topCount} COMPLENOTAS${s.top.length > 1 ? " cada uno" : ""}.</p>` });
 
             slides.push({ theme: "end", html: () => `
-                <div class="title">¡Nos vemos en el próximo completo!</div>` });
+                <div class="title">¡Nos vemos el proximo año!</div>` });
 
             return slides;
         }
@@ -213,7 +267,7 @@
                 last = now;
                 fills[index].style.width = Math.min(elapsed / DURATION, 1) * 100 + "%";
                 if (elapsed < DURATION) { raf = requestAnimationFrame(tick); return; }
-                if (index < slides.length - 1) go(index + 1);   // en la última no avanza más
+                if (index < slides.length - 1) go(index + 1); // en la última no avanza más
             }
 
             function go(i) {
@@ -234,7 +288,7 @@
             story.addEventListener("pointerleave", release);
             story.addEventListener("pointerup", (e) => {
                 release();
-                if (Date.now() - downAt > 250) return;          // fue una pausa larga, no un toque
+                if (Date.now() - downAt > 250) return; // fue una pausa larga, no un toque
                 const x = e.clientX - story.getBoundingClientRect().left;
                 go(x < story.clientWidth * 0.35 ? index - 1 : index + 1);
             });
@@ -252,17 +306,25 @@
             document.getElementById("slide").innerHTML = `<div id="message">${esc(text)}</div>`;
         }
 
+        async function loadJson(url) {
+            const res = await fetch(url);
+            const fullUrl = new URL(url, location.href).href;
+            if (!res.ok) throw new Error(`No se encontró ${fullUrl} (error ${res.status})`);
+            try {
+                return await res.json();
+            } catch {
+                throw new Error(`${fullUrl} existe, pero no es un JSON válido`);
+            }
+        }
+
         async function init() {
             try {
-                const [venues, checkins] = await Promise.all([
-                    fetch(VENUES_URL).then((r) => { if (!r.ok) throw new Error(VENUES_URL); return r.json(); }),
-                    fetch(CHECKINS_URL).then((r) => { if (!r.ok) throw new Error(CHECKINS_URL); return r.json(); })
-                ]);
+                const [venues, checkins] = await Promise.all([loadJson(VENUES_URL), loadJson(CHECKINS_URL)]);
                 if (checkins.length === 0) { showMessage("Todavía no hay registros para armar el resumen."); return; }
                 startStory(buildSlides(computeStats(checkins, venues)));
             } catch (err) {
                 console.error(err);
-                showMessage("No se pudieron cargar los datos. Revisa que existan data/venues.json y data/checkins.json.");
+                showMessage("No se pudieron cargar los datos.\n" + err.message);
             }
         }
 
