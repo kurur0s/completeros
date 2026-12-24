@@ -2,65 +2,188 @@
 {
     "id":"a1",
     "venueId":"v1",
-    "userName":"Josefina",
-    "reviewNote":"El pan estaba perfecto y la palta bien cremosa.",
-    "overallScore":4.5,
-    "timestamp":"2026-05-14T20:10:00.000Z"
+    "userName":"Lukas",
+    "reviewNote":"...",
+    "overallScore":2.5,
+    "timestamp":"2026-11-12T17:28:02.849Z",
+    "pan":1.5,
+    "salchicha":2.5,
+    "mayonesa":2
 },
 {
-    "id":"a2",
-    "venueId":"v1",
-    "userName":"Lucas",
-    "reviewNote":"Muy buen completo, atención rápida.",
-    "overallScore":4.25,
-    "timestamp":"2026-05-14T20:15:00.000Z"
-},
-{
-    "id":"a3",
-    "venueId":"v1",
-    "userName":"Marcela",
-    "reviewNote":"",
+    "id":"e1",
+    "venueId":"v10",
+    "userName":"Ximena",
+    "reviewNote":"Es que estos completos con el hambre del almuerzo del dia laboral son regios",
     "overallScore":4,
-    "timestamp":"2026-05-14T20:30:00.000Z"
+    "timestamp":"2026-11-27T16:43:17.633Z",
+    "pan":4,
+    "salchicha":2.5,
+    "mayonesa":3
+},
+{
+    "id":"e2",
+    "venueId":"v10",
+    "userName":"Marcela",
+    "reviewNote":"Buen completo, de los mejores del centro",
+    "overallScore":4,
+    "timestamp":"2026-11-27T16:45:42.539Z",
+    "pan":4.5,
+    "salchicha":4,
+    "mayonesa":5
+},
+{
+    "id":"e3",
+    "venueId":"v10",
+    "userName":"Lukas",
+    "reviewNote":"Gran combinación, considerando costo-benefico. Incluyen papas y eso no puede ser ignorado.",
+    "overallScore":4,
+    "timestamp":"2026-11-27T16:42:59.872Z",
+    "pan":4,
+    "salchicha":3.5,
+    "mayonesa":5
+},
+{
+    "id":"f1",
+    "venueId":"v11",
+    "userName":"Ximena",
+    "reviewNote":"Estuvo rico, no malo, pero no volvería",
+    "overallScore":3,
+    "timestamp":"2026-11-12T17:21:36.156Z",
+    "pan":3,
+    "salchicha":2,
+    "mayonesa":3
+},
+{
+    "id":"f2",
+    "venueId":"v11",
+    "userName":"Lukas",
+    "reviewNote":"Malos completos, buenas papas fritas",
+    "overallScore":2,
+    "timestamp":"2026-11-12T17:25:03.509Z",
+    "pan":2,
+    "salchicha":1.5,
+    "mayonesa":2
+},
+{
+    "id":"f3",
+    "venueId":"v11",
+    "userName":"Josefina",
+    "reviewNote":"Linda la terraza",
+    "overallScore":3,
+    "timestamp":"2026-11-12T17:23:27.503Z",
+    "pan":4,
+    "salchicha":2,
+    "mayonesa":4.5
+},
+{
+    "id":"g1",
+    "venueId":"v12",
+    "userName":"Ximena",
+    "reviewNote":"Papas fritas malas la verdad, mayo mala y nunca me pueden hacer la michelada como quiero pero cerveza muy rica",
+    "overallScore":4.5,
+    "timestamp":"2026-11-12T17:35:05.061Z",
+    "pan":4.5,
+    "salchicha":5,
+    "mayonesa":4
+},
+{
+    "id":"g2",
+    "venueId":"v12",
+    "userName":"Josefina",
+    "reviewNote":"",
+    "overallScore":3,
+    "timestamp":"2026-11-12T17:34:22.998Z",
+    "pan":4.5,
+    "salchicha":4.5,
+    "mayonesa":5
+},
+{
+    "id":"h1",
+    "venueId":"v13",
+    "userName":"Lukas",
+    "reviewNote":"Fabulosa combinación, inesperado tras los churrascos sub par. Speedrun, además.",
+    "overallScore":4.5,
+    "timestamp":"2026-12-17T21:31:53.555Z",
+    "pan":5,
+    "salchicha":5,
+    "mayonesa":2.5
+},
+{
+    "id":"h2",
+    "venueId":"v13",
+    "userName":"Ximena",
+    "reviewNote":"Rapidez máxima, lindo lugar",
+    "overallScore":5,
+    "timestamp":"2026-12-17T21:29:55.462Z",
+    "pan":5,
+    "salchicha":4.5,
+    "mayonesa":3.5
 },
 {
     "id":"b1",
     "venueId":"v2",
-    "userName":"Josefina",
-    "reviewNote":"Clásico, nunca  falla.",
-    "overallScore":3.75,
-    "timestamp":"2026-06-22T19:00:00.000Z"
+    "userName":"Lukas",
+    "reviewNote":"Grandioso pan, pero si no llegas temprano el tiempo de espera es aberrante.",
+    "overallScore":4.5,
+    "timestamp":"2026-11-12T17:32:22.006Z",
+    "pan":5,
+    "salchicha":3.5,
+    "mayonesa":5
 },
 {
     "id":"b2",
     "venueId":"v2",
     "userName":"Ximena",
-    "reviewNote":"La salchicha estaba muy sosa.",
-    "overallScore":2.5,
-    "timestamp":"2026-06-22T19:05:00.000Z"
+    "reviewNote":"Pan amasado delicioso bien armado buena michelada y papas fritas ricas y buena mayonesa",
+    "overallScore":5,
+    "timestamp":"2026-11-12T17:32:25.746Z",
+    "pan":5,
+    "salchicha":4.5,
+    "mayonesa":4.5
 },
 {
     "id":"c1",
     "venueId":"v3",
-    "userName":"Lucas",
-    "reviewNote":"El pan llegó frío y se desarmó.",
-    "overallScore":1.75,
-    "timestamp":"2026-11-19T21:00:00.000Z"
+    "userName":"Lukas",
+    "reviewNote":"Lindo local, funcional completo, atención adecuada",
+    "overallScore":3.5,
+    "timestamp":"2026-11-26T12:25:56.581Z",
+    "pan":3,
+    "salchicha":1,
+    "mayonesa":4
 },
 {
-    "id":"c2",
-    "venueId":"v3",
+    "id":"d1",
+    "venueId":"v6",
+    "userName":"Ximena",
+    "reviewNote":"Local muy divertido para ir pero no tenían cristal ni papas fritas",
+    "overallScore":3.5,
+    "timestamp":"2026-11-12T17:28:37.505Z",
+    "pan":4.5,
+    "salchicha":3.5,
+    "mayonesa":4
+},
+{
+    "id":"d2",
+    "venueId":"v6",
+    "userName":"Lukas",
+    "reviewNote":"Tepanyaki chileno, sin papas fritas",
+    "overallScore":4,
+    "timestamp":"2026-11-12T17:28:52.143Z",
+    "pan":4,
+    "salchicha":2.5,
+    "mayonesa":4.5
+},
+{
+    "id":"d3",
+    "venueId":"v6",
     "userName":"Josefina",
-    "reviewNote":"Mucha mayonesa, poco sabor.",
-    "overallScore":2,
-    "timestamp":"2026-11-19T21:10:00.000Z"
-},
-{
-    "id":"c3",
-    "venueId":"v3",
-    "userName":"Marcela",
-    "reviewNote":"Esperé demasiado por un completo regular.",
-    "overallScore":2.25,
-    "timestamp":"2026-11-19T21:20:00.000Z"
+    "reviewNote":"...",
+    "overallScore":4,
+    "timestamp":"2026-11-12T17:28:42.456Z",
+    "pan":4.5,
+    "salchicha":4.5,
+    "mayonesa":3
 }
 ]
