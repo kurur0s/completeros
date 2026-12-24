@@ -3,7 +3,7 @@
     "id": "v1",
     "name": "La Picá de Clinton",
     "address": "San Antonio 158, Santiago",
-    "date": "undefined",
+    "date": "2026-06-05",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -19,7 +19,7 @@
     "id": "v3",
     "name": "Il Successo",
     "address": "Av. Alameda 1370, Santiago",
-    "date": "undefined",
+    "date": "2026-10-09",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -27,7 +27,7 @@
     "id": "v4",
     "name": "Super Soda",
     "address": "Paseo Ahumada 90, Santiago",
-    "date": "undefined",
+    "date": "2026-01-14",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -43,7 +43,7 @@
     "id": "v6",
     "name": "Antigua Fuente",
     "address": "Av. Alameda 58, Santiago",
-    "date": "undefined",
+    "date": "2026-06-29",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -51,7 +51,7 @@
     "id": "v7",
     "name": "Cerveceria Glück Restobar",
     "address": "Av. Irarrázaval 689, Ñuñoa",
-    "date": "undefined",
+    "date": "2026-07-05",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
