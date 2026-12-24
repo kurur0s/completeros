@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Resumen COMPLETO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; background: #000; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #story {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            height: 100dvh;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            background: #121212;
+            transition: background 0.4s;
+        }
+        /* Un color de fondo distinto por diapositiva */
+        #story[data-theme="intro"]  { background: linear-gradient(160deg, #F6376A, #5a0f26); }
+        #story[data-theme="count"]  { background: linear-gradient(160deg, #1e1e1e, #6b1f3a); }
+        #story[data-theme="best"]   { background: linear-gradient(160deg, #0f3d2e, #1fa66a); }
+        #story[data-theme="worst"]  { background: linear-gradient(160deg, #3a0d0d, #c8093c); }
+        #story[data-theme="top"]    { background: linear-gradient(160deg, #2b1055, #F6376A); }
+        #story[data-theme="end"]    { background: linear-gradient(160deg, #121212, #F6376A); }
+
+        #bars {
+            position: absolute;
+            top: calc(env(safe-area-inset-top, 0px) + 10px);
+            left: 10px; right: 10px;
+            display: flex; gap: 4px;
+            z-index: 5;
+        }
+        .bar { flex: 1; height: 3px; background: rgba(255,255,255,0.3); border-radius: 2px; overflow: hidden; }
+        .bar i { display: block; height: 100%; width: 0; background: #fff; }
+
+        #slide { position: absolute; inset: 0; }
+        .content {
+            height: 100%;
+            padding: calc(env(safe-area-inset-top, 0px) + 56px) 28px calc(env(safe-area-inset-bottom, 0px) + 40px);
+            display: flex; flex-direction: column; justify-content: center; gap: 16px;
+            animation: fadeUp 0.5s ease both;
+        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+
+        .kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+        .title  { font-size: clamp(32px, 9vw, 44px); font-weight: 900; line-height: 1.05; }
+        .big    { font-size: clamp(88px, 28vw, 140px); font-weight: 900; line-height: 1; animation: pop 0.6s 0.2s ease both; }
+        .name   { font-size: clamp(30px, 9vw, 42px); font-weight: 900; line-height: 1.1; }
+        .score  { font-size: 22px; font-weight: 800; }
+        .text   { font-size: 18px; line-height: 1.4; opacity: 0.92; }
+
+        blockquote {
+            background: rgba(0,0,0,0.28);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 15px;
+            line-height: 1.4;
+            animation: fadeUp 0.5s both;
+        }
+        blockquote:nth-of-type(2) { animation-delay: 0.15s; }
+        blockquote:nth-of-type(3) { animation-delay: 0.3s; }
+        cite { display: block; margin-top: 6px; font-size: 12px; font-style: normal; font-weight: 700; opacity: 0.75; }
+
+        #message {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 32px; font-size: 16px; line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div id="story" data-theme="intro">
+        <div id="bars"></div>
+        <div id="slide"></div>
+    </div>
+
+    <script>
+        // ---------- CONFIGURACIÓN ----------
+        const VENUES_URL = "data/venues.json";
+        const CHECKINS_URL = "data/checkins.json";
+        const SLIDE_SECONDS = 6;      // duración de cada diapositiva
+        const MAX_QUOTES = 3;         // cuántos comentarios mostrar por local
+
+        // ---------- ESTADÍSTICAS ----------
+        const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) =>
+            ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        const formatDate = (iso) =>
+            new Date(iso + "T00:00:00").toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
+
+        function computeStats(checkins, venues) {
+            // Agrupar notas por local y sacar el promedio
+            const byVenue = {};
+            checkins.forEach((c) => (byVenue[c.venueId] ||= []).push(c));
+
+            const rows = Object.entries(byVenue).map(([id, items]) => ({
+                venue: venues.find((v) => v.id === id) || { name: "Local desconocido", date: "" },
+                items,
+                avg: items.reduce((sum, c) => sum + (Number(c.overallScore) || 0), 0) / items.length
+            }));
+
+            // Mejor y peor local (si empatan, gana el que tiene más notas)
+            const ranked = [...rows].sort((a, b) => b.avg - a.avg || b.items.length - a.items.length);
+
+            // Primer local visitado (según la fecha del local)
+            const first = rows.filter((r) => r.venue.date)
+                .sort((a, b) => a.venue.date.localeCompare(b.venue.date))[0];
+
+            // Quién hizo más registros (puede haber empate)
+            const counts = {};
+            checkins.forEach((c) => (counts[c.userName] = (counts[c.userName] || 0) + 1));
+            const topCount = Math.max(...Object.values(counts));
+            const top = Object.keys(counts).filter((n) => counts[n] === topCount);
+
+            const lastStamp = checkins.map((c) => c.timestamp || "").sort().pop();
+
+            return {
+                venueCount: rows.length,
+                best: ranked[0],
+                worst: rows.length > 1 ? ranked[ranked.length - 1] : null,
+                first,
+                top,
+                topCount,
+                year: lastStamp ? lastStamp.slice(0, 4) : new Date().getFullYear()
+            };
+        }
+
+        // Comentarios de un local: los mejor puntuados (dir = 1) o los peor puntuados (dir = -1)
+        function pickQuotes(row, dir) {
+            return row.items
+                .filter((c) => c.reviewNote)
+                .sort((a, b) => dir * (b.overallScore - a.overallScore))
+                .slice(0, MAX_QUOTES);
+        }
+
+        // ---------- DIAPOSITIVAS ----------
+        function quotesHtml(row, dir) {
+            const quotes = pickQuotes(row, dir);
+            if (quotes.length === 0) return `<p class="text">Nadie dejó comentarios aquí.</p>`;
+            return quotes.map((c) => `
+                <blockquote>“${esc(c.reviewNote)}”
+                    <cite>— ${esc(c.userName)} · ★ ${Number(c.overallScore).toFixed(2)}</cite>
+                </blockquote>`).join("");
+        }
+
+        function buildSlides(s) {
+            const slides = [];
+
+            slides.push({ theme: "intro", html: () => `
+                <div class="kicker">Completeros</div>
+                <div class="title">Resumen COMPLETO ${esc(s.year)}</div>
+                <p class="text">Vamos a repasar cómo nos fue en la ruta del completo.</p>` });
+
+            slides.push({ theme: "count", html: () => `
+                <div class="kicker">Locales visitados</div>
+                <div class="big">${s.venueCount}</div>
+                ${s.first ? `<p class="text">Todo empezó en <b>${esc(s.first.venue.name)}</b>, el ${esc(formatDate(s.first.venue.date))}.</p>` : ""}` });
+
+            slides.push({ theme: "best", html: () => `
+                <div class="kicker">El mejor local</div>
+                <div class="name">${esc(s.best.venue.name)}</div>
+                <div class="score">★ ${s.best.avg.toFixed(2)} de promedio</div>
+                ${quotesHtml(s.best, 1)}` });
+
+            if (s.worst) {
+                slides.push({ theme: "worst", html: () => `
+                    <div class="kicker">El peor local</div>
+                    <div class="name">${esc(s.worst.venue.name)}</div>
+                    <div class="score">★ ${s.worst.avg.toFixed(2)} de promedio</div>
+                    ${quotesHtml(s.worst, -1)}` });
+            }
+
+            slides.push({ theme: "top", html: () => `
+                <div class="kicker">${s.top.length > 1 ? "Los más completeros" : "El más completero"}</div>
+                <div class="name">${esc(s.top.join(" y "))}</div>
+                <p class="text">${s.top.length > 1 ? "Hicieron" : "Hizo"} ${s.topCount} registros${s.top.length > 1 ? " cada uno" : ""}.</p>` });
+
+            slides.push({ theme: "end", html: () => `
+                <div class="title">¡Nos vemos en el próximo completo!</div>` });
+
+            return slides;
+        }
+
+        // ---------- HISTORIA (barras, toques, pausa) ----------
+        function startStory(slides) {
+            const story = document.getElementById("story");
+            const barsEl = document.getElementById("bars");
+            const slideEl = document.getElementById("slide");
+            const DURATION = SLIDE_SECONDS * 1000;
+
+            barsEl.innerHTML = slides.map(() => "<div class='bar'><i></i></div>").join("");
+            const fills = [...barsEl.querySelectorAll("i")];
+
+            let index = 0, elapsed = 0, last = 0, paused = false, raf = 0;
+
+            function tick(now) {
+                if (!last) last = now;
+                if (!paused) elapsed += now - last;
+                last = now;
+                fills[index].style.width = Math.min(elapsed / DURATION, 1) * 100 + "%";
+                if (elapsed < DURATION) { raf = requestAnimationFrame(tick); return; }
+                if (index < slides.length - 1) go(index + 1);   // en la última no avanza más
+            }
+
+            function go(i) {
+                cancelAnimationFrame(raf);
+                index = Math.max(0, Math.min(i, slides.length - 1));
+                elapsed = 0; last = 0;
+                fills.forEach((f, k) => (f.style.width = k < index ? "100%" : "0%"));
+                story.dataset.theme = slides[index].theme;
+                slideEl.innerHTML = `<div class="content">${slides[index].html()}</div>`;
+                raf = requestAnimationFrame(tick);
+            }
+
+            // Mantener apretado = pausa. Toque corto = cambiar de diapositiva.
+            let downAt = 0;
+            story.addEventListener("pointerdown", () => { paused = true; downAt = Date.now(); });
+            const release = () => { paused = false; };
+            story.addEventListener("pointercancel", release);
+            story.addEventListener("pointerleave", release);
+            story.addEventListener("pointerup", (e) => {
+                release();
+                if (Date.now() - downAt > 250) return;          // fue una pausa larga, no un toque
+                const x = e.clientX - story.getBoundingClientRect().left;
+                go(x < story.clientWidth * 0.35 ? index - 1 : index + 1);
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowRight") go(index + 1);
+                if (e.key === "ArrowLeft") go(index - 1);
+            });
+
+            go(0);
+        }
+
+        // ---------- INICIO ----------
+        function showMessage(text) {
+            document.getElementById("slide").innerHTML = `<div id="message">${esc(text)}</div>`;
+        }
+
+        async function init() {
+            try {
+                const [venues, checkins] = await Promise.all([
+                    fetch(VENUES_URL).then((r) => { if (!r.ok) throw new Error(VENUES_URL); return r.json(); }),
+                    fetch(CHECKINS_URL).then((r) => { if (!r.ok) throw new Error(CHECKINS_URL); return r.json(); })
+                ]);
+                if (checkins.length === 0) { showMessage("Todavía no hay registros para armar el resumen."); return; }
+                startStory(buildSlides(computeStats(checkins, venues)));
+            } catch (err) {
+                console.error(err);
+                showMessage("No se pudieron cargar los datos. Revisa que existan data/venues.json y data/checkins.json.");
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
