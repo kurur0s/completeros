@@ -3,7 +3,7 @@
     "id": "v1",
     "name": "La Picá de Clinton",
     "address": "San Antonio 158, Santiago",
-    "date": "undefined",
+    "date": "2026-06-05",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -11,7 +11,7 @@
     "id": "v2",
     "name": "Fuente Suiza",
     "address": "Av. Irarrázaval 3361, Ñuñoa",
-    "date": "undefined",
+    "date": "2026-09-10",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -19,7 +19,7 @@
     "id": "v3",
     "name": "Il Successo",
     "address": "Av. Alameda 1370, Santiago",
-    "date": "undefined",
+    "date": "2026-10-09",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -27,7 +27,7 @@
     "id": "v4",
     "name": "Super Soda",
     "address": "Paseo Ahumada 90, Santiago",
-    "date": "undefined",
+    "date": "2026-01-14",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -35,7 +35,7 @@
     "id": "v5",
     "name": "Fuente Mardoqueo",
     "address": "Libertad 551, Santiago",
-    "date": "undefined",
+    "date": "2026-01-24",
     "components": ["Pan", "Churrasco", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -43,7 +43,7 @@
     "id": "v6",
     "name": "Antigua Fuente",
     "address": "Av. Alameda 58, Santiago",
-    "date": "undefined",
+    "date": "2026-06-29",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -51,7 +51,7 @@
     "id": "v7",
     "name": "Cerveceria Glück Restobar",
     "address": "Av. Irarrázaval 689, Ñuñoa",
-    "date": "undefined",
+    "date": "2026-07-05",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -59,7 +59,7 @@
     "id": "v8",
     "name": "Barra de Pickles",
     "address": "San Eugenio 40, Ñuñoa",
-    "date": "undefined",
+    "date": "2026-07-05",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -67,7 +67,7 @@
     "id": "v10",
     "name": "Don Nicola",
     "address": "Portal Fernández Concha 968, Santiago",
-    "date": "undefined",
+    "date": "2026-11-27",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },  
@@ -75,7 +75,7 @@
     "id": "v11",
     "name": "La Predilecta",
     "address": "Los Tres Antonios 397, Ñuñoa",
-    "date": "",
+    "date": "2026-11-05",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -83,7 +83,7 @@
     "id": "v12",
     "name": "Elkika Ilmenau",
     "address": "Diego de Velásquez 2109, Providencia",
-    "date": "undefined",
+    "date": "2026-05-28",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -91,7 +91,7 @@
     "id": "v13",
     "name": "Fuente Alemana",
     "address": "Av. Pedro de Valdivia 210, Santiago",
-    "date": "undefined",
+    "date": "2026-12-17",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -131,7 +131,7 @@
     "id": "v18",
     "name": "La Terraza",
     "address": "Av. Vicuña Mackenna 24, Santiago",
-    "date": "undefined",
+    "date": "2026-03-31",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
