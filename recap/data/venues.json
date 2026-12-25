@@ -59,7 +59,7 @@
     "id": "v8",
     "name": "Barra de Pickles",
     "address": "San Eugenio 40, Ñuñoa",
-    "date": "undefined",
+    "date": "2026-07-05",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -67,7 +67,7 @@
     "id": "v10",
     "name": "Don Nicola",
     "address": "Portal Fernández Concha 968, Santiago",
-    "date": "undefined",
+    "date": "2026-11-27",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },  
@@ -75,7 +75,7 @@
     "id": "v11",
     "name": "La Predilecta",
     "address": "Los Tres Antonios 397, Ñuñoa",
-    "date": "",
+    "date": "2026-11-05",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -83,7 +83,7 @@
     "id": "v12",
     "name": "Elkika Ilmenau",
     "address": "Diego de Velásquez 2109, Providencia",
-    "date": "undefined",
+    "date": "2026-05-28",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
@@ -131,7 +131,7 @@
     "id": "v18",
     "name": "La Terraza",
     "address": "Av. Vicuña Mackenna 24, Santiago",
-    "date": "undefined",
+    "date": "2026-03-31",
     "components": ["Pan", "Salchicha", "Mayonesa"],
     "extras": ["Palta", "Chucrut", "Tomate", "Salsa Verde", "Americana", "Salsa de Ají"]
   },
